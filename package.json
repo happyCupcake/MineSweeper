@@ -1,0 +1,27 @@
+{
+  "name": "minesweeper",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Minesweeper, web edition — playable in the browser",
+  "license": "Apache-2.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "e2e": "node e2e/smoke.mjs"
+  },
+  "dependencies": {
+    "preact": "^10.29.8"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.10.6",
+    "playwright": "^1.66.1",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6",
+    "vitest": "^3.2.7",
+    "wait-on": "^8.0.0"
+  }
+}
