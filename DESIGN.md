@@ -1,6 +1,6 @@
 # MineSweeper — Web Edition: Design Doc
 
-Status: **Draft for review** · Author: Mrinali Jain (happyCupcake)
+Status: **Accepted (decisions in §10)** · Author: Mrinali Jain (happyCupcake)
 
 ## 1. Goal
 
@@ -30,7 +30,7 @@ Known issues in the Java version (fixed in the port, not in Java):
 win check is wrong (`opened || mine` per cell sets win on first open),
 first click can hit a mine, loop condition `!win || !lose` never exits on loss.
 
-**Repo layout decision (open question, see §10):** keep one repo.
+**Repo layout (decided, §10):** one repo.
 Java moves to `java/` untouched; the web app lives at the root. The history
 then tells the story: AP-exam console game → full web game.
 
@@ -152,10 +152,43 @@ Each PR is reviewable on its own, leaves `main` playable, and deploys to Pages o
 - Playwright smoke: load page, play a seeded board to a win, reload → resumes.
 - Manual checklist per PR: Chrome, Firefox, Safari iOS, Android Chrome.
 
-## 10. Open questions
+## 10. Decisions (formerly open questions)
 
-1. **One repo or two?** Proposal: one repo, Java in `java/`. Alternative: new repo
-   for the web game, link from this one.
-2. **Name:** keep "MineSweeper" or give the web edition a name (e.g. *Mine Glow*)?
-3. **Default theme:** Neon vs. Classic?
-4. Should no-guess mode be the default for Beginner?
+1. **One repo.** Java moves to `java/` untouched; the web app lives at the root.
+   One repo keeps the history and the story in one place.
+2. **Name: keep "MineSweeper".** It's what people search for and instantly understand;
+   personality comes from the visuals, not a new name.
+3. **Default theme: Neon**, with Classic one tap away in the top bar. First impression
+   should be "wow"; players who want the familiar look switch once and it's remembered.
+4. **No-guess is ON by default at every difficulty**, shown as a visible toggle
+   ("🧠 Logic only") next to the difficulty picker. Losing to a coin flip is the #1
+   frustration for beginners *and* experts; purists can turn it off.
+
+## 11. Intuitive for beginners *and* experts
+
+One UI, no modes to configure before playing. The game adapts to how you play.
+
+**Changing difficulty is one tap, always visible**
+- A segmented control in the top bar: `Easy · Medium · Hard · Custom`. Tap → new board
+  instantly. If a game is in progress with moves made, the current game is auto-saved
+  to "paused games" instead of nagging with a confirm dialog — nothing is ever lost.
+- **Custom** opens an inline panel with three sliders (width, height, mine density %) and a
+  live mini-preview of the board size; density shows a label (Relaxed → Brutal).
+- Keyboard: `1`/`2`/`3` switch difficulty, `N` new game, `R` restart same board.
+- After 3 wins in a row, a gentle chip suggests "Ready for Medium? →" (dismissible, never auto-switches).
+
+**Beginners get guidance without clutter**
+- First visit: Easy board, short coach marks (tap to dig, long-press/right-click to flag) —
+  skippable, shown once.
+- Safe first click, no-guess boards, Hint button, and "undo the mine" in Easy by default.
+- Numbers briefly highlight their neighbors on hover/press so the rules teach themselves.
+
+**Experts get speed and depth**
+- Chording on left-click of a satisfied number (also middle-click / both buttons).
+- Hints and undo are off at Hard by default; using them marks the game "assisted" so
+  best times stay honest.
+- Stats panel: best times, 3BV/s, efficiency, win streaks per difficulty.
+- "Speed" animation setting: effects shortened to near-zero so input is never waiting on visuals.
+
+**Rule of thumb for every feature:** visible by default only if a first-timer needs it;
+otherwise one tap away. No setting is required to start playing.
